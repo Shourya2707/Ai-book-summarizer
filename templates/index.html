@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Book Summarizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow">AI reading assistant</span>
+                <h1>AI Book Summarizer</h1>
+                <p>Turn any book title into a clear, colorful study-ready summary with plot, themes, analysis, and lasting impact.</p>
+                <div class="hero-pills" aria-label="Summary highlights">
+                    <span>Plot</span>
+                    <span>Themes</span>
+                    <span>Analysis</span>
+                </div>
+            </div>
+            <div class="hero-media" aria-hidden="true">
+                <img src="{{ url_for('static', filename='images/book-hero.png') }}" alt="">
+            </div>
+        </section>
+
+        <section class="workspace" aria-label="Book summary generator">
+            <form id="summaryForm" class="summary-card">
+                <div class="card-heading">
+                    <span class="spark">AI</span>
+                    <div>
+                        <h2>Create your summary</h2>
+                        <p>Enter the book details and let the app do the reading-room magic.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="bookName">Book name</label>
+                        <input type="text" id="bookName" name="bookName" placeholder="Example: The Alchemist" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="authorName">Author name</label>
+                        <input type="text" id="authorName" name="authorName" placeholder="Example: Paulo Coelho" required>
+                    </div>
+                </div>
+
+                <button type="submit">
+                    <span>Generate Summary</span>
+                </button>
+            </form>
+
+            <aside class="tip-panel" aria-label="Study tips">
+                <div class="tip-icon">AI</div>
+                <h2>Built for fast study sessions</h2>
+                <p>Great for revision, assignments, quick previews before reading, and getting the big ideas in one place.</p>
+            </aside>
+
+            <div class="loading" id="loading">
+                <span class="loader"></span>
+                <p>Generating your summary...</p>
+            </div>
+            <div id="error" class="error" style="display: none;"></div>
+            <article id="summary" class="summary-output" aria-live="polite"></article>
+            
+            <div class="history-section" aria-label="Recent Summaries">
+                <div class="history-header">
+                    <h2>Recent Summaries</h2>
+                </div>
+                <div class="history-list" id="historyList">
+                    <!-- History items will be populated here by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
